@@ -1,0 +1,11 @@
+apiVersion: 1
+providers:
+  - name: "Fiberhome Metrics"
+    orgId: 1
+    folder: "Fiberhome"
+    type: file
+    disableDeletion: false
+    editable: true
+    updateIntervalSeconds: 15
+    options:
+      path: /etc/grafana/provisioning/dashboards/fiberhome

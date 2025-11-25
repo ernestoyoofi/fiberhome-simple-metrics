@@ -1,0 +1,57 @@
+services:
+  fiberhome-metrics:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: fiberhome-metrics
+    restart: always
+    environment:
+      - CONFIG_PATH=/app/fiberhome.yml
+      - PORT=3555
+      - HOST=0.0.0.0
+    user: root
+    volumes:
+      - ./config/fiberhome.yml:/app/fiberhome.yml
+    networks:
+      - fiberhome-metrics
+
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: fiberhome-metrics-prometheus
+    depends_on:
+      - fiberhome-metrics
+    restart: always
+    command:
+    - --config.file=/etc/prometheus/prometheus.yml
+    - --storage.tsdb.path=/prometheus
+    - --storage.tsdb.retention.time=1y
+    volumes:
+      - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus-data:/prometheus
+    networks:
+      - fiberhome-metrics
+
+  grafana:
+    image: grafana/grafana:latest
+    container_name: fiberhome-metrics-grafana
+    depends_on:
+      - fiberhome-metrics
+      - prometheus
+    restart: always
+    environment:
+      GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH: /etc/grafana/provisioning/dashboards/fiberhome/fiberhome-metrics.json
+    ports:
+      - 3500:3000
+    volumes:
+      -  grafana-data:/var/lib/grafana
+      - ./grafana/provisioning/datasources:/etc/grafana/provisioning/datasources:ro
+      - ./grafana/provisioning/dashboards:/etc/grafana/provisioning/dashboards:ro
+    networks:
+      - fiberhome-metrics
+
+networks:
+  fiberhome-metrics:
+
+volumes:
+  grafana-data:
+  prometheus-data:

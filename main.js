@@ -45,6 +45,6 @@ app.use("/api/json", async (req, res) => {
   }
 })
 
-app.listen(port, host, () => {
+app.listen(port, () => {
   console.log(`[Server] Running metric: http://${host}:${port}/metrics`)
 })

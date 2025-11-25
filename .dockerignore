@@ -1,0 +1,11 @@
+/docs
+/docs/img
+/node_modules
+/.idea
+/.mcp
+.env
+/config
+/grafana
+/prometheus
+docker-compose-dev.yml
+docker-compose.yml
