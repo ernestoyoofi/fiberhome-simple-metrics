@@ -47,19 +47,19 @@ For a cleaner, production-ready deployment, build the Docker image first.
 
 1. **Build the Image:**
 
-  ```bash
-  docker build -t ernestoyoofi/fiberhome-metrics:latest .
-  # OR (using your own Docker Hub username)
-  docker build -t <username>/fiberhome-metrics:latest .
-  ```
+   ```bash
+   docker build -t ernestoyoofi/fiberhome-metrics:latest .
+   # OR (using your own Docker Hub username)
+   docker build -t <username>/fiberhome-metrics:latest .
+   ```
 
 2. **Modify and Run with Docker Compose:** Before running, you may want to modify the services and port mapping in the standard [docker-compose.yml](./docker-compose.yml) file.
 
-  Once satisfied, execute:
+   Once satisfied, execute:
 
-  ```bash
-  docker compose up -d
-  ```
+   ```bash
+   docker compose up -d
+   ```
 
 **After successfully running the Docker stack:**
 
