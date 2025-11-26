@@ -18,7 +18,7 @@
   "editable": true,
   "fiscalYearStartMonth": 0,
   "graphTooltip": 0,
-  "id": 1,
+  "id": 3,
   "links": [],
   "panels": [
     {
@@ -29,43 +29,8 @@
       "fieldConfig": {
         "defaults": {
           "color": {
-            "mode": "palette-classic"
+            "mode": "thresholds"
           },
-          "custom": {
-            "axisBorderShow": false,
-            "axisCenteredZero": false,
-            "axisColorMode": "text",
-            "axisLabel": "",
-            "axisPlacement": "auto",
-            "barAlignment": 0,
-            "barWidthFactor": 0.6,
-            "drawStyle": "line",
-            "fillOpacity": 30,
-            "gradientMode": "none",
-            "hideFrom": {
-              "legend": false,
-              "tooltip": false,
-              "viz": false
-            },
-            "insertNulls": false,
-            "lineInterpolation": "linear",
-            "lineWidth": 1,
-            "pointSize": 5,
-            "scaleDistribution": {
-              "type": "linear"
-            },
-            "showPoints": "auto",
-            "showValues": false,
-            "spanNulls": false,
-            "stacking": {
-              "group": "A",
-              "mode": "none"
-            },
-            "thresholdsStyle": {
-              "mode": "off"
-            }
-          },
-          "decimals": 2,
           "mappings": [],
           "thresholds": {
             "mode": "absolute",
@@ -79,62 +44,49 @@
                 "value": 80
               }
             ]
-          },
-          "unit": "bytes"
+          }
         },
         "overrides": []
       },
       "gridPos": {
-        "h": 9,
-        "w": 12,
+        "h": 3,
+        "w": 4,
         "x": 0,
         "y": 0
       },
-      "id": 6,
+      "id": 8,
       "options": {
-        "legend": {
-          "calcs": [],
-          "displayMode": "table",
-          "placement": "right",
-          "showLegend": true
+        "colorMode": "value",
+        "graphMode": "area",
+        "justifyMode": "auto",
+        "orientation": "auto",
+        "percentChangeColorMode": "standard",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
         },
-        "tooltip": {
-          "hideZeros": false,
-          "mode": "multi",
-          "sort": "desc"
-        }
+        "showPercentChange": false,
+        "textMode": "name",
+        "wideLayout": true
       },
       "pluginVersion": "12.3.0",
       "targets": [
         {
-          "datasource": {
-            "type": "prometheus",
-            "uid": "P78B714CA38D258F9"
-          },
           "editorMode": "builder",
-          "expr": "router_wlan{type=\"bytes_received\", identify=\"$identify\"}",
-          "hide": false,
-          "instant": false,
-          "legendFormat": "WLAN - {{ ssid }}",
-          "range": true,
+          "exemplar": false,
+          "expr": "router_info{identify=\"$identify\"}",
+          "format": "time_series",
+          "instant": true,
+          "legendFormat": "{{ identify }}",
+          "range": false,
           "refId": "A"
-        },
-        {
-          "datasource": {
-            "type": "prometheus",
-            "uid": "P78B714CA38D258F9"
-          },
-          "editorMode": "builder",
-          "expr": "router_wlan{type=\"bytes_sent\", identify=\"$identify\"}",
-          "hide": false,
-          "instant": false,
-          "legendFormat": "WLAN - {{ ssid }}",
-          "range": true,
-          "refId": "B"
         }
       ],
-      "title": "Total Usage WLAN (Bytes)",
-      "type": "timeseries"
+      "title": "Router Identify",
+      "type": "stat"
     },
     {
       "datasource": {
@@ -201,8 +153,8 @@
       },
       "gridPos": {
         "h": 9,
-        "w": 12,
-        "x": 12,
+        "w": 10,
+        "x": 4,
         "y": 0
       },
       "id": 7,
@@ -230,7 +182,7 @@
           "expr": "router_wlan{type=\"packets_sent\", identify=\"$identify\"}",
           "hide": false,
           "instant": false,
-          "legendFormat": "WLAN - {{ ssid }}",
+          "legendFormat": "WLAN - {{ b_ssid }}",
           "range": true,
           "refId": "A"
         },
@@ -243,7 +195,7 @@
           "expr": "router_wlan{type=\"packets_received\", identify=\"$identify\"}",
           "hide": false,
           "instant": false,
-          "legendFormat": "WLAN - {{ ssid }}",
+          "legendFormat": "WLAN - {{ b_ssid }}",
           "range": true,
           "refId": "B"
         }
@@ -310,17 +262,17 @@
               }
             ]
           },
-          "unit": "dBm"
+          "unit": "bytes"
         },
         "overrides": []
       },
       "gridPos": {
         "h": 9,
-        "w": 7,
-        "x": 0,
-        "y": 9
+        "w": 10,
+        "x": 14,
+        "y": 0
       },
-      "id": 3,
+      "id": 6,
       "options": {
         "legend": {
           "calcs": [],
@@ -337,9 +289,15 @@
       "pluginVersion": "12.3.0",
       "targets": [
         {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "P78B714CA38D258F9"
+          },
           "editorMode": "builder",
-          "expr": "router_pon_rx_power_dbm{identify=\"$identify\"}",
-          "legendFormat": "Transmit",
+          "expr": "router_wlan{type=\"bytes_received\", identify=\"$identify\"}",
+          "hide": false,
+          "instant": false,
+          "legendFormat": "WLAN - {{ b_ssid }}",
           "range": true,
           "refId": "A"
         },
@@ -349,15 +307,253 @@
             "uid": "P78B714CA38D258F9"
           },
           "editorMode": "builder",
-          "expr": "router_pon_tx_power_dbm{identify=\"$identify\"}",
+          "expr": "router_wlan{type=\"bytes_sent\", identify=\"$identify\"}",
           "hide": false,
           "instant": false,
-          "legendFormat": "Receiver",
+          "legendFormat": "WLAN - {{ b_ssid }}",
           "range": true,
           "refId": "B"
         }
       ],
-      "title": "TX & RX Pon Power",
+      "title": "Total Usage WLAN (Bytes)",
+      "type": "timeseries"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "P78B714CA38D258F9"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": 0
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 3,
+        "w": 4,
+        "x": 0,
+        "y": 3
+      },
+      "id": 10,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "area",
+        "justifyMode": "auto",
+        "orientation": "auto",
+        "percentChangeColorMode": "standard",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "showPercentChange": false,
+        "textMode": "name",
+        "wideLayout": true
+      },
+      "pluginVersion": "12.3.0",
+      "targets": [
+        {
+          "editorMode": "builder",
+          "exemplar": false,
+          "expr": "router_info{identify=\"$identify\"}",
+          "format": "time_series",
+          "instant": true,
+          "legendFormat": "{{ model }}",
+          "range": false,
+          "refId": "A"
+        }
+      ],
+      "title": "Model Router",
+      "type": "stat"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "P78B714CA38D258F9"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": 0
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 3,
+        "w": 4,
+        "x": 0,
+        "y": 6
+      },
+      "id": 9,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "area",
+        "justifyMode": "auto",
+        "orientation": "auto",
+        "percentChangeColorMode": "standard",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "showPercentChange": false,
+        "textMode": "name",
+        "wideLayout": true
+      },
+      "pluginVersion": "12.3.0",
+      "targets": [
+        {
+          "editorMode": "builder",
+          "exemplar": false,
+          "expr": "router_info{identify=\"$identify\"}",
+          "format": "time_series",
+          "instant": true,
+          "legendFormat": "{{ ip_address }}",
+          "range": false,
+          "refId": "A"
+        }
+      ],
+      "title": "IP Router",
+      "type": "stat"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "P78B714CA38D258F9"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "axisBorderShow": false,
+            "axisCenteredZero": false,
+            "axisColorMode": "text",
+            "axisLabel": "",
+            "axisPlacement": "auto",
+            "barAlignment": 0,
+            "barWidthFactor": 0.6,
+            "drawStyle": "line",
+            "fillOpacity": 27,
+            "gradientMode": "none",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "insertNulls": false,
+            "lineInterpolation": "linear",
+            "lineWidth": 1,
+            "pointSize": 5,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "showPoints": "auto",
+            "showValues": false,
+            "spanNulls": true,
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": 0
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          },
+          "unit": "percent"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 10,
+        "x": 0,
+        "y": 9
+      },
+      "id": 1,
+      "options": {
+        "legend": {
+          "calcs": [
+            "min",
+            "max",
+            "mean"
+          ],
+          "displayMode": "table",
+          "placement": "right",
+          "showLegend": true
+        },
+        "tooltip": {
+          "hideZeros": false,
+          "hoverProximity": -1,
+          "mode": "multi",
+          "sort": "desc"
+        }
+      },
+      "pluginVersion": "12.3.0",
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "P78B714CA38D258F9"
+          },
+          "editorMode": "code",
+          "expr": "router_cpu_usage_percent{identify=\"$identify\"}",
+          "legendFormat": "{{identify}}",
+          "range": true,
+          "refId": "A"
+        }
+      ],
+      "title": "CPU Usage",
       "type": "timeseries"
     },
     {
@@ -423,9 +619,9 @@
         "overrides": []
       },
       "gridPos": {
-        "h": 9,
+        "h": 8,
         "w": 7,
-        "x": 7,
+        "x": 10,
         "y": 9
       },
       "id": 4,
@@ -504,7 +700,7 @@
             "barAlignment": 0,
             "barWidthFactor": 0.6,
             "drawStyle": "line",
-            "fillOpacity": 27,
+            "fillOpacity": 30,
             "gradientMode": "none",
             "hideFrom": {
               "legend": false,
@@ -520,7 +716,7 @@
             },
             "showPoints": "auto",
             "showValues": false,
-            "spanNulls": true,
+            "spanNulls": false,
             "stacking": {
               "group": "A",
               "mode": "none"
@@ -529,6 +725,7 @@
               "mode": "off"
             }
           },
+          "decimals": 2,
           "mappings": [],
           "thresholds": {
             "mode": "absolute",
@@ -543,31 +740,26 @@
               }
             ]
           },
-          "unit": "percent"
+          "unit": "dBm"
         },
         "overrides": []
       },
       "gridPos": {
-        "h": 9,
-        "w": 10,
-        "x": 14,
+        "h": 8,
+        "w": 7,
+        "x": 17,
         "y": 9
       },
-      "id": 1,
+      "id": 3,
       "options": {
         "legend": {
-          "calcs": [
-            "min",
-            "max",
-            "mean"
-          ],
+          "calcs": [],
           "displayMode": "table",
           "placement": "right",
           "showLegend": true
         },
         "tooltip": {
           "hideZeros": false,
-          "hoverProximity": -1,
           "mode": "multi",
           "sort": "desc"
         }
@@ -575,22 +767,32 @@
       "pluginVersion": "12.3.0",
       "targets": [
         {
+          "editorMode": "builder",
+          "expr": "router_pon_rx_power_dbm{identify=\"$identify\"}",
+          "legendFormat": "Transmit",
+          "range": true,
+          "refId": "A"
+        },
+        {
           "datasource": {
             "type": "prometheus",
             "uid": "P78B714CA38D258F9"
           },
-          "editorMode": "code",
-          "expr": "router_cpu_usage_percent{identify=\"$identify\"}",
-          "legendFormat": "{{identify}}",
+          "editorMode": "builder",
+          "expr": "router_pon_tx_power_dbm{identify=\"$identify\"}",
+          "hide": false,
+          "instant": false,
+          "legendFormat": "Receiver",
           "range": true,
-          "refId": "A"
+          "refId": "B"
         }
       ],
-      "title": "CPU Usage",
+      "title": "TX & RX Pon Power",
       "type": "timeseries"
     },
     {
       "datasource": {
+        "type": "prometheus",
         "uid": "P78B714CA38D258F9"
       },
       "fieldConfig": {
@@ -645,9 +847,9 @@
       },
       "gridPos": {
         "h": 7,
-        "w": 14,
+        "w": 16,
         "x": 0,
-        "y": 18
+        "y": 17
       },
       "id": 5,
       "options": {
@@ -713,6 +915,7 @@
     },
     {
       "datasource": {
+        "type": "prometheus",
         "uid": "P78B714CA38D258F9"
       },
       "fieldConfig": {
@@ -754,9 +957,9 @@
       },
       "gridPos": {
         "h": 7,
-        "w": 10,
-        "x": 14,
-        "y": 18
+        "w": 8,
+        "x": 16,
+        "y": 17
       },
       "id": 2,
       "options": {
@@ -788,10 +991,21 @@
               "identify": true,
               "instance": true,
               "job": true,
-              "port": false
+              "port": false,
+              "sn": true
             },
             "includeByName": {},
-            "indexByName": {},
+            "indexByName": {
+              "Time": 0,
+              "Value": 8,
+              "__name__": 1,
+              "exported_job": 2,
+              "identify": 3,
+              "instance": 4,
+              "job": 5,
+              "port": 7,
+              "sn": 6
+            },
             "renameByName": {
               "Time": "",
               "Value": "Online",
@@ -813,8 +1027,8 @@
     "list": [
       {
         "current": {
-          "text": "R1-HomeRouter",
-          "value": "R1-HomeRouter"
+          "text": "R1-Current",
+          "value": "R1-Current"
         },
         "definition": "label_values(router_info,identify)",
         "description": "Filter Router Fiber Home",
@@ -849,6 +1063,6 @@
   "timepicker": {},
   "timezone": "browser",
   "title": "Fiberhome Simple Metrics",
-  "uid": "ad8hrdq",
-  "version": 39
+  "uid": "fiberhome-dashboard",
+  "version": 1
 }

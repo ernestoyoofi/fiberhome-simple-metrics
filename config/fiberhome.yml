@@ -1,6 +1,6 @@
 services:
   # Default credentials
-  - identify: "FiberhomeRouter"
+  - identify: "R1-Current"
     host: "192.168.1.1"
-    username: "user"
-    password: "user1234"
+    username: "user" # Default
+    password: "user1234" # Default
